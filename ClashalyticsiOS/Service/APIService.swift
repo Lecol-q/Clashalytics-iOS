@@ -5,10 +5,12 @@ enum APIError: Error {
 }
 
 struct APIService {
-    func fetchPlayer() async throws -> Player {
+    func fetchPlayer(tag: String) async throws -> Player {
         
-        let url = URL(string: "https://clashalytics.onrender.com/players/%23VCJPC8UPV")!
-        var request = URLRequest(url: url)
+        let baseURL = "https://clashalytics.onrender.com/"
+        let url = URL(string: baseURL + "stats?tag=" + tag)!
+        
+        let request = URLRequest(url: url)
 
         let (data, response) = try await URLSession.shared.data(for: request)
         

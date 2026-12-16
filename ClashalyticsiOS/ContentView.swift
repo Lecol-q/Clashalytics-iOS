@@ -8,6 +8,10 @@ struct ContentView: View {
             .tabItem {
                 Label("Home", systemImage: "house.fill")
             }
+            PlayerStatsView()
+                .tabItem {
+                    Label("Stats", systemImage: "house.fill")
+                }
         }
     }
 }

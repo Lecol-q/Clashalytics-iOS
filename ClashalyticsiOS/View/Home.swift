@@ -3,6 +3,8 @@ import SwiftUI
 struct Home: View {
     // temporary variable
     @State var tag: String = ""
+    @State var playerViewModel = PlayerViewModel()
+    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -37,8 +39,12 @@ struct Home: View {
                             .textInputAutocapitalization(.characters)
                             .autocorrectionDisabled()
                         
-                        Image(systemName: "magnifyingglass")
-                            .foregroundStyle(Color("ClashSecondary"))
+                        Button() {
+                            
+                        } label: {
+                            Image(systemName: "magnifyingglass")
+                                .foregroundStyle(Color("ClashSecondary"))
+                        }
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 14)

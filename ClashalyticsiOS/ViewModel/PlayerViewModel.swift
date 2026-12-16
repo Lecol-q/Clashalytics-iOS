@@ -6,7 +6,8 @@ class PlayerViewModel {
     let apiService = APIService()
     var player: Player?
     
-    func requestPlayerStats() async throws {
-        player = try await apiService.fetchPlayer()
+    func requestPlayerStats(tag: String) async throws {
+        player = try await apiService.fetchPlayer(tag: tag)
+        print(player!)
     }
 }
