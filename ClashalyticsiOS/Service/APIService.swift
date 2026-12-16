@@ -7,8 +7,11 @@ enum APIError: Error {
 struct APIService {
     func fetchPlayer(tag: String) async throws -> Player {
         
-        let baseURL = "https://clashalytics.onrender.com/"
-        let url = URL(string: baseURL + "stats?tag=" + tag)!
+        var URL = URLComponents(string: "https://clashalytics.onrender.com/stats")!
+        
+        URL.queryItems = [URLQueryItem(name: "tag", value: tag)]
+        
+        let url = URL.url!
         
         let request = URLRequest(url: url)
 

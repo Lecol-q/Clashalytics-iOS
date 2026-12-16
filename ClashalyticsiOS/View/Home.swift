@@ -4,6 +4,7 @@ struct Home: View {
     // temporary variable
     @State var tag: String = ""
     @State var playerViewModel = PlayerViewModel()
+    @State private var showPlayerStat: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -36,11 +37,20 @@ struct Home: View {
                     // search bar
                     HStack(spacing: 10) {
                         TextField("", text: $tag, prompt: Text("Enter Player Tag").foregroundStyle(Color("ClashSecondary")))
+                            .foregroundStyle(Color("ClashText"))
                             .textInputAutocapitalization(.characters)
                             .autocorrectionDisabled()
                         
                         Button() {
-                            
+                            Task {
+                                do {
+                                    try await playerViewModel.requestPlayerStats(tag: tag)
+                                    
+                                    showPlayerStat.toggle()
+                                } catch {
+                                    print(error)
+                                }
+                            }
                         } label: {
                             Image(systemName: "magnifyingglass")
                                 .foregroundStyle(Color("ClashSecondary"))
@@ -58,6 +68,13 @@ struct Home: View {
                     
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            }
+            .navigationDestination(isPresented: $showPlayerStat) {
+                if let player = playerViewModel.player {
+                    PlayerStatsView(player: player)
+                } else {
+                    Text("Invalid")
+                }
             }
             .toolbar(.hidden, for: .navigationBar)
         }
