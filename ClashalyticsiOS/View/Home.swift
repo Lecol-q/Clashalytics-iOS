@@ -53,9 +53,13 @@ struct Home: View {
                             }
                         } label: {
                             Image(systemName: "magnifyingglass")
-                                .foregroundStyle(Color("ClashSecondary"))
+                                .foregroundStyle(Color("ClashText"))
                         }
+                        .padding(8)
+                        .background(Color("ClashGold"))
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
+                    .frame(height: 30)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 14)
                     .background(Color("ClashCard"))

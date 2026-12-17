@@ -8,43 +8,59 @@ struct PlayerStatsView: View {
             Color("ClashBackground")
                 .ignoresSafeArea()
             
-            // player banner section
-            VStack {
-                Text("Name : \(player.name)")
-                    .foregroundStyle(Color("ClashText"))
-                Text("Tag : \(player.tag)")
-                    .foregroundStyle(Color("ClashText"))
-                
-                // clan badge and name
-                HStack {
-                    Text("Badge")
-                        .foregroundStyle(Color("ClashText"))
-                    Text("Clan Name")
-                        .foregroundStyle(Color("ClashText"))
-                }
-                
-                Text("King Level")
-                    .foregroundStyle(Color("ClashText"))
-                Text("\(player.trophies)")
-                    .foregroundStyle(Color("ClashText"))
-                
-                Button("Save Player") {
+            // entire container
+            ScrollView {
+                VStack(spacing: 16) {
+                    // player banner section
+                    VStack(alignment: .center) {
+                        Text("\(player.name)")
+                            .foregroundStyle(Color("ClashText"))
+                            .font(.largeTitle.bold())
+                        Text("\(player.tag)")
+                            .font(.caption)
+                            .foregroundStyle(Color("ClashText"))
+                        
+                        // clan badge and name
+                        HStack {
+                            Text("Badge")
+                                .foregroundStyle(Color("ClashText"))
+                            Text("Clan Name")
+                                .foregroundStyle(Color("ClashText"))
+                        }
+                        
+                        Text("King Level")
+                            .foregroundStyle(Color("ClashText"))
+                        Text("\(player.trophies)")
+                            .foregroundStyle(Color("ClashText"))
+                        
+                        Button("Save Player") {
+                            
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding()
+                    .background(Color("ClashCard"))
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
                     
+                    // general stats
+                    VStack {
+                        
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(Color("ClashCard"))
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    
+                    // battle log
+                    VStack {
+                        
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(Color("ClashCard"))
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
             }
-            
-            Spacer()
-            
-            // general stats
-            VStack {
-                
-            }
-            
-            // battle log
-            VStack {
-                
-            }
-            
         }
     }
 }
