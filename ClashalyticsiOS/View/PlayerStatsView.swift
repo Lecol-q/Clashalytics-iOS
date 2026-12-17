@@ -67,5 +67,33 @@ struct PlayerStatsView: View {
 
 
 #Preview {
-    PlayerStatsView(player: Player(tag: "#12345678", name: "NoNutting", trophies: 14000))
+    // TEMPORARY
+    let sampleClan = Clan(
+        tag: "#ABC123",
+        name: "Example Clan",
+        badgeId: 2
+    )
+    
+    let sampleCard = Card(
+        id: 26000000,
+        name: "Knight",
+        elixirCost: 3,
+        rarity: "Common",
+        iconUrls: IconUrls(
+            medium: "https://example.com/knight.png", evolutionMedium: "https://example.com/knight.png"
+        )
+    )
+    
+    PlayerStatsView(player: Player(
+        tag: "#12345678",
+        name: "NoNutting",
+        trophies: 14000,
+        battleCount: 5,
+        wins: 3,
+        loses: 2,
+        clan: sampleClan,
+        currentDeck: [sampleCard],
+        expLevel: 85,
+        kingTowerLevel: 16
+    ))
 }
